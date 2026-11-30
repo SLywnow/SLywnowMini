@@ -285,21 +285,22 @@ public class SLM_Stats : MonoBehaviour
         return ret;
     }
 
-    public string GetValue(string name, string def="")
-    {
-        string ret = def;
+   public string GetValue(string name, string def = "", bool fromanytype = false)
+   {
+      string ret = def;
 
-        SLM_Stats_Block b = stats.Find(f => f.name == name);
-        if (b != null)
-        {
-            int id = stats.IndexOf(b);
-            if (stats[id].type == tpe.stringType)
-            {
-                ret = stats[id].value;
-            }
-        }
-        return ret;
-    }
+      SLM_Stats_Block b = stats.Find(f => f.name == name);
+      if (b != null)
+      {
+         int id = stats.IndexOf(b);
+         if (stats[id].type == tpe.stringType || fromanytype)
+         {
+            ret = stats[id].value;
+         }
+      }
+      return ret;
+   }
+
     public bool GetValue(string name, bool def = false)
     {
         bool ret = def;

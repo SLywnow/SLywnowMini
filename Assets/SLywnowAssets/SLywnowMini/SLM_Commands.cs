@@ -229,10 +229,10 @@ public class SLM_Commands : MonoBehaviour
             RunCommand(pointid[pointContain.IndexOf(point)]);
          }
          else
-            Debug.LogError("Block " + currentid + "using point system, but point " + point + " not found! (command: " + currentcommand + ")");
+            Error("Block " + currentid + "using point system, but point " + point + " not found! (command: " + currentcommand + ")");
       }
       else
-         Debug.LogError("Block " + currentid + " doesn't use point system, set usePoints to true! (command: " + currentcommand + ")");
+			Error("Block " + currentid + " doesn't use point system, set usePoints to true! (command: " + currentcommand + ")");
    }
 
    public void RunCommand(int id)
@@ -307,10 +307,10 @@ public class SLM_Commands : MonoBehaviour
                         if (pointContain.Contains(point))
                            RunCommand(pointid[pointContain.IndexOf(point)]);
                         else
-                           Debug.LogError("Block " + currentid + "using point system, but point " + point + " not found! (command: " + currentcommand + ")");
+                           Error("Block " + currentid + "using point system, but point " + point + " not found! (command: " + currentcommand + ")");
                      }
                      else
-                        Debug.LogError("Block " + currentid + " doesn't use point system, set usePoints to true! (command: " + currentcommand + ")");
+								Error("Block " + currentid + " doesn't use point system, set usePoints to true! (command: " + currentcommand + ")");
                      break;
                   }
                case "runpointasfunction":
@@ -324,10 +324,10 @@ public class SLM_Commands : MonoBehaviour
                            RunCommand(pointid[pointContain.IndexOf(point)]);
                         }
                         else
-                           Debug.LogError("Block " + currentid + "using point system, but point " + point + "not found! (command: " + currentcommand + ")");
+                           Error("Block " + currentid + "using point system, but point " + point + "not found! (command: " + currentcommand + ")");
                      }
                      else
-                        Debug.LogError("Block " + currentid + " doesn't use point system, set usePoints to true! (command: " + currentcommand + ")");
+								Error("Block " + currentid + " doesn't use point system, set usePoints to true! (command: " + currentcommand + ")");
                      break;
 
                   }
@@ -701,6 +701,12 @@ public class SLM_Commands : MonoBehaviour
                      if (comms[4] == "any")
                      {
                         SLM_Stats_Block b = stats.GetStat(comms[1]);
+                        if (b == null)
+                        {
+                           RunCommand(ValueWorkCommand(comms[6]));
+                           break;
+                        }
+
                         if (b.type == SLM_Stats.tpe.boolType)
                            comms[4] = "bool";
                         else if (b.type == SLM_Stats.tpe.floatType)
@@ -1645,7 +1651,7 @@ public class SLM_Commands : MonoBehaviour
          input = input.Replace("//", "◌");
          string[] parts = input.Split('◌');
          if (parts[1] == "getstat")
-            output = stats.GetValue(parts[2], "");
+            output = stats.GetValue(parts[2], "", true);
          else if (parts[1] == "getssa")
          {
             string def = "";
